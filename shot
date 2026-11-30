@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+if [ ! -x "$ROOT/.venv/bin/python" ]; then
+  printf 'Screenshot environment is missing. Run the setup commands in %s/README.md.\n' "$ROOT" >&2
+  exit 1
+fi
+
+if [ -d "$ROOT/.local/usr/bin" ]; then
+  PATH="$ROOT/.local/usr/bin:$PATH"
+  export PATH
+fi
+
+if [ -d "$ROOT/.playwright-browsers" ]; then
+  export PLAYWRIGHT_BROWSERS_PATH="$ROOT/.playwright-browsers"
+fi
+
+exec "$ROOT/.venv/bin/python" -m screenshot_tool "$@"
